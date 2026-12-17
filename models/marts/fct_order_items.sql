@@ -18,12 +18,11 @@ select
     currency,
     quantity,
     unit_price,
-    unit_cost,
     gross_item_sales,
     item_discount_applied as item_discount_amount,
     allocated_order_discount,
     recognized_item_revenue,
-    item_cogs as cost_of_goods_sold,
-    recognized_item_revenue - item_cogs as gross_profit,
+    if(is_revenue_eligible, item_cogs, 0) as cost_of_goods_sold,
+    recognized_item_revenue - if(is_revenue_eligible, item_cogs, 0) as gross_profit,
     is_revenue_eligible
 from {{ ref('int_order_items_enriched') }}
