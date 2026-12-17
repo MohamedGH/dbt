@@ -11,6 +11,7 @@
 | `fct_order_items` | One row per order line | `line_item_id` | Orders, products and sellers |
 | `mart_daily_sales` | Date × customer region × channel | Composite grain | Aggregates `fct_orders` |
 | `mart_seller_performance` | One row per seller | `seller_id` | Aggregates `fct_order_items` |
+| `mart_product_performance` | One row per product | `product_id` | Aggregates `fct_order_items` |
 
 An order may contain items supplied by multiple sellers. Therefore `seller_id` belongs to the order-item fact, not to the order header.
 
@@ -18,7 +19,7 @@ An order may contain items supplied by multiple sellers. Therefore `seller_id` b
 
 - `gross_merchandise_value`: quantity × unit price for revenue-eligible order lines, before discounts.
 - `item_discount_amount`: item-level discount, capped at the line gross value.
-- `order_discount_amount`: order-header discount, applied once at order grain. In the line fact, it is allocated proportionally to each line's net item value so seller-level revenue reconciles.
+- `order_discount_amount`: order-header discount, applied once at order grain. In the line fact, it is allocated proportionally to each line's net item value so seller / product revenue reconciles.
 - `net_merchandise_revenue`: eligible GMV less item and order discounts, floored at zero.
 - `recognized_revenue`: net merchandise revenue plus the order shipping fee.
 - `cost_of_goods_sold`: quantity × product unit cost for eligible order lines.
@@ -30,4 +31,4 @@ Statuses `paid`, `shipped` and `delivered` are treated as revenue eligible. `pen
 
 ## Data quality
 
-Generic schema tests validate keys, accepted statuses and referential integrity. Singular tests check non-negative revenue / quantities and reconcile daily recognized revenue to the order fact. The seeds are small fixtures designed for repeatable local development, not statistically representative data.
+Generic schema tests validate keys, accepted statuses and referential integrity. Singular tests check non-negative revenue / quantities and reconcile daily order revenue, seller item revenue and product item revenue. The seeds are small fixtures designed for repeatable local development, not statistically representative data.

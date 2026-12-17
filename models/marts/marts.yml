@@ -70,3 +70,12 @@ models:
         tests:
           - not_null
           - unique
+  - name: mart_product_performance
+    description: "Performance commerciale au grain produit ; le revenu exclut les frais de livraison."
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
+      - name: recognized_item_revenue
+        tests: [not_null]

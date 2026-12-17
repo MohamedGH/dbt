@@ -15,10 +15,10 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
           cache: pip
       - name: Install dbt BigQuery
-        run: python -m pip install --upgrade pip dbt-bigquery
+        run: python -m pip install --upgrade pip -r requirements.txt
       - name: Configure a parse-only profile
         run: |
           mkdir -p "$HOME/.dbt"
@@ -26,8 +26,9 @@ jobs:
           echo "GCP_PROJECT_ID=ci-parse-project" >> "$GITHUB_ENV"
           echo "DBT_DATASET=ci_parse_dataset" >> "$GITHUB_ENV"
           echo "DBT_BIGQUERY_LOCATION=US" >> "$GITHUB_ENV"
-          echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/not-used-by-parse.json" >> "$GITHUB_ENV"
       - name: Parse project
         run: dbt parse
       - name: List models
         run: dbt ls --resource-type model
+      - name: Compile SQL without connecting to BigQuery
+        run: dbt compile --no-introspect
