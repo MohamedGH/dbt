@@ -11,7 +11,8 @@ models:
       - name: order_status
         tests:
           - accepted_values:
-              values: ['pending', 'processing', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']
+              arguments:
+                values: ['pending', 'processing', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']
   - name: stg_order_items
     description: "Lignes de commande typées."
     columns:

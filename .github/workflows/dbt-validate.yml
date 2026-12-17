@@ -28,7 +28,5 @@ jobs:
           echo "DBT_BIGQUERY_LOCATION=US" >> "$GITHUB_ENV"
       - name: Parse project
         run: dbt parse
-      - name: List models
-        run: dbt ls --resource-type model
-      - name: Compile SQL without connecting to BigQuery
-        run: dbt compile --no-introspect
+      - name: List models and tests
+        run: dbt ls

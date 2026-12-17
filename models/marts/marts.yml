@@ -25,12 +25,14 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('dim_customers')
-              field: customer_id
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
       - name: order_status
         tests:
           - accepted_values:
-              values: ['pending', 'processing', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']
+              arguments:
+                values: ['pending', 'processing', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']
       - name: recognized_revenue
         tests: [not_null]
   - name: fct_order_items
@@ -42,20 +44,23 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('fct_orders')
-              field: order_id
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
       - name: product_id
         tests:
           - not_null
           - relationships:
-              to: ref('dim_products')
-              field: product_id
+              arguments:
+                to: ref('dim_products')
+                field: product_id
       - name: seller_id
         tests:
           - not_null
           - relationships:
-              to: ref('dim_sellers')
-              field: seller_id
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_id
   - name: mart_daily_sales
     description: "KPI de ventes au grain date, région client et canal."
     columns:

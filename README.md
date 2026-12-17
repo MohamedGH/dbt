@@ -74,6 +74,7 @@ Depuis le dossier cloné :
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
 New-Item -ItemType Directory -Force "$HOME\.dbt" | Out-Null; Copy-Item .\profiles.yml.example "$HOME\.dbt\profiles.yml" -Force
 gcloud auth login
 gcloud auth application-default login --scopes=https://www.googleapis.com/auth/bigquery,https://www.googleapis.com/auth/cloud-platform
@@ -160,7 +161,7 @@ Les tests dbt couvrent notamment :
 - réconciliation du chiffre d'affaires journalier avec le fait des commandes ;
 - réconciliation des revenus produit et vendeur avec le fait des lignes de commande.
 
-Le workflow GitHub Actions `.github/workflows/dbt-validate.yml` installe la version dbt du fichier `requirements.txt`, puis exécute `dbt parse`, `dbt ls` et `dbt compile --no-introspect`. Cette CI vérifie la structure et la compilation sans identifiants GCP ; le vrai `dbt build` doit être exécuté dans un environnement BigQuery authentifié.
+Le workflow GitHub Actions `.github/workflows/dbt-validate.yml` installe la version dbt du fichier `requirements.txt`, puis exécute `dbt parse` et `dbt ls`. Cette CI valide la structure, les configurations et la découverte des modèles sans identifiants GCP. Le `dbt compile`, `dbt debug` et le vrai `dbt build` doivent être exécutés dans un environnement BigQuery authentifié : le simple flag `--no-introspect` ne dispense pas de credentials dans l'adaptateur BigQuery.
 
 ## Arborescence
 
