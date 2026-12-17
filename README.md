@@ -62,7 +62,7 @@ Voir [docs/data-model.md](docs/data-model.md) pour les grains, relations et déf
 - Un projet Google Cloud avec BigQuery API activée et un compte de facturation associé.
 - Droits BigQuery de lecture, création de tables et exécution de jobs.
 
-Le profil local par défaut utilise OAuth via `gcloud` : aucun fichier de clé JSON n'est nécessaire pour le développement local. Un profil de compte de service est fourni en alternative pour les exécutions automatisées. Ne place jamais de clé JSON dans le dépôt Git.
+Le profil local par défaut utilise OAuth via `gcloud` : aucun fichier de clé JSON n'est nécessaire pour le développement local. Un profil de compte de service est fourni en alternative. Ne place jamais de clé JSON dans le dépôt Git.
 
 BigQuery est un service payant. Même si ce jeu de démonstration est petit, les requêtes lancées par dbt et Looker Studio peuvent générer des coûts. Surveille les quotas et la facturation.
 
@@ -90,15 +90,6 @@ $env:DBT_BIGQUERY_LOCATION = "EU"
 
 Le dataset de configuration dbt `marketplace_analytics` sert de cible par défaut ; le macro de schéma crée les datasets fonctionnels `raw`, `staging`, `intermediate` et `marts`.
 
-## Autorisations Google Cloud
-
-Pour un environnement de démonstration dédié, l'identité utilisée pour dbt doit pouvoir exécuter des jobs et créer / modifier les tables. Configure les rôles suivants dans IAM :
-
-- **BigQuery User** (`roles/bigquery.user`) au niveau du projet : jobs BigQuery et création de datasets.
-- **BigQuery Data Editor** (`roles/bigquery.dataEditor`) sur les datasets utilisés : création, lecture et mise à jour des tables / vues.
-
-Pour un projet partagé ou de production, limite Data Editor aux seuls datasets nécessaires et applique le principe du moindre privilège. La documentation Google détaille les [rôles BigQuery](https://cloud.google.com/bigquery/docs/access-control).
-
 ## Déploiement local
 
 Le script PowerShell active l'API BigQuery, vérifie l'authentification, contrôle la connexion dbt, construit les modèles, charge les seeds, exécute les tests et génère la documentation.
@@ -108,6 +99,12 @@ Le script PowerShell active l'API BigQuery, vérifie l'authentification, contrô
 ```
 
 Le script suppose que les autorisations IAM sont déjà accordées à l'identité OAuth active. Il ne crée pas de clé de compte de service et ne modifie pas les rôles IAM.
+
+## Déploiement depuis GitHub Actions
+
+Le workflow manuel `.github/workflows/dbt-bigquery-deploy.yml` peut construire le Data Warehouse depuis GitHub avec Workload Identity Federation, sans stocker de clé JSON. Suis [docs/github-actions-wif.md](docs/github-actions-wif.md) pour configurer le compte de service, le pool OIDC et les variables du dépôt.
+
+Le workflow est à déclenchement manuel pour éviter de lancer des jobs BigQuery payants à chaque push.
 
 ## Commandes dbt manuelles
 
@@ -167,9 +164,12 @@ Le workflow GitHub Actions `.github/workflows/dbt-validate.yml` installe la vers
 
 ```text
 .
-├── .github/workflows/dbt-validate.yml
+├── .github/workflows/
+│   ├── dbt-validate.yml
+│   └── dbt-bigquery-deploy.yml
 ├── docs/
 │   ├── data-model.md
+│   ├── github-actions-wif.md
 │   └── looker-studio-dashboard.md
 ├── macros/generate_schema_name.sql
 ├── models/
@@ -188,4 +188,4 @@ Le workflow GitHub Actions `.github/workflows/dbt-validate.yml` installe la vers
 
 ## Limites / pistes d'évolution
 
-Ce projet est un socle de portfolio, pas une plateforme de production. Pour aller plus loin : ingestion incrémentale, gestion des événements tardifs, snapshots SCD2, retours/remboursements détaillés, coûts logistiques, tests de fraîcheur, orchestrateur (Cloud Composer / Airflow), CI authentifiée via Workload Identity Federation et actualisation planifiée du dashboard.
+Ce projet est un socle de portfolio, pas une plateforme de production. Pour aller plus loin : ingestion incrémentale, gestion des événements tardifs, snapshots SCD2, retours/remboursements détaillés, coûts logistiques, tests de fraîcheur, orchestrateur (Cloud Composer / Airflow), et actualisation planifiée du dashboard.

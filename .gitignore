@@ -9,6 +9,7 @@
 profiles.yml
 **/service-account*.json
 **/*credentials*.json
+gha-creds-*.json
 .env
 .env.*
 !.env.example
