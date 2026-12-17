@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Dimension client : une ligne par client."
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+  - name: dim_products
+    description: "Dimension produit avec prix catalogue et coût unitaire."
+    columns:
+      - name: product_id
+        tests: [not_null, unique]
+  - name: dim_sellers
+    description: "Dimension vendeur et informations de segmentation."
+    columns:
+      - name: seller_id
+        tests: [not_null, unique]
+  - name: fct_orders
+    description: "Fait commande : une ligne par commande, remises réparties une seule fois."
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ['pending', 'processing', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']
+      - name: recognized_revenue
+        tests: [not_null]
+  - name: fct_order_items
+    description: "Fait ligne de commande : une ligne par article, remises de commande réparties au prorata du net article."
+    columns:
+      - name: line_item_id
+        tests: [not_null, unique]
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('fct_orders')
+              field: order_id
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      - name: seller_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_sellers')
+              field: seller_id
+  - name: mart_daily_sales
+    description: "KPI de ventes au grain date, région client et canal."
+    columns:
+      - name: order_date
+        tests: [not_null]
+      - name: recognized_revenue
+        tests: [not_null]
+  - name: mart_seller_performance
+    description: "Performance vendeur ; le revenu présenté exclut les frais de livraison."
+    columns:
+      - name: seller_id
+        tests:
+          - not_null
+          - unique

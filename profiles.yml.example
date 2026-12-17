@@ -1,0 +1,14 @@
+marketplace_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT_ID', 'demo-marketplace-project') }}"
+      dataset: "{{ env_var('DBT_DATASET', 'marketplace_analytics') }}"
+      location: "{{ env_var('DBT_BIGQUERY_LOCATION', 'EU') }}"
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS', '/path/to/service-account.json') }}"
+      threads: 4
+      timeout_seconds: 300
+      priority: interactive
+      retries: 1

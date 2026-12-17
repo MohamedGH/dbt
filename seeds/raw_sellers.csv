@@ -1,0 +1,6 @@
+seller_id,seller_name,city,state,region,created_at,seller_tier
+S001,Atelier Nord,Lille,59,north,2023-02-01,gold
+S002,Jardin Direct,Nantes,44,west,2023-05-17,silver
+S003,Maison Lumiere,Lyon,69,east,2022-11-03,gold
+S004,Pro Outils,Marseille,13,south,2024-01-19,bronze
+S005,Deco Habitat,Bordeaux,33,west,2023-09-08,silver

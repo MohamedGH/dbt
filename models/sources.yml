@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: marketplace_raw
+    description: "Données synthétiques importées depuis les seeds CSV."
+    schema: raw
+    tables:
+      - name: raw_orders
+        description: "Une ligne par commande."
+      - name: raw_order_items
+        description: "Une ligne par article d'une commande."
+      - name: raw_products
+        description: "Catalogue produit."
+      - name: raw_sellers
+        description: "Référentiel vendeur."
+      - name: raw_customers
+        description: "Référentiel client."

@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Commandes typées et normalisées."
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null]
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ['pending', 'processing', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']
+  - name: stg_order_items
+    description: "Lignes de commande typées."
+    columns:
+      - name: line_item_id
+        tests: [not_null, unique]
+      - name: order_id
+        tests: [not_null]
+      - name: product_id
+        tests: [not_null]
+      - name: seller_id
+        tests: [not_null]
+  - name: stg_products
+    columns:
+      - name: product_id
+        tests: [not_null, unique]
+  - name: stg_sellers
+    columns:
+      - name: seller_id
+        tests: [not_null, unique]
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
